@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Quizzes
+{% endblock %}
+
+{% block content %}
+
+<h1>Quizzes</h1>
+
+{% for quiz in quizzes %}
+
+<div class="card">
+
+    <h2>{{ quiz.course.title }}</h2>
+
+    <p>{{ quiz.question }}</p>
+
+    <a class="btn"
+       href="{% url 'quiz_detail' quiz.id %}">
+        View
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+
+    <h2>No Quiz Available</h2>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

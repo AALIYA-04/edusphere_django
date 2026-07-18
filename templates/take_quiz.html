@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Take Quiz
+{% endblock %}
+
+{% block content %}
+
+<h1>Take Quiz</h1>
+
+<div class="card">
+
+    <h2>{{ quiz.question }}</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <p>
+            <input type="radio" name="answer" value="{{ quiz.option1 }}">
+            {{ quiz.option1 }}
+        </p>
+
+        <p>
+            <input type="radio" name="answer" value="{{ quiz.option2 }}">
+            {{ quiz.option2 }}
+        </p>
+
+        <p>
+            <input type="radio" name="answer" value="{{ quiz.option3 }}">
+            {{ quiz.option3 }}
+        </p>
+
+        <p>
+            <input type="radio" name="answer" value="{{ quiz.option4 }}">
+            {{ quiz.option4 }}
+        </p>
+
+        <button class="btn" type="submit">
+            Submit
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

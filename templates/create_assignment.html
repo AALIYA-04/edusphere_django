@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Create Assignment
+{% endblock %}
+
+{% block content %}
+
+<h1>Create Assignment</h1>
+
+<div class="card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn" type="submit">
+            Create Assignment
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Delete Lesson
+{% endblock %}
+
+{% block content %}
+
+<h1>Delete Lesson</h1>
+
+<div class="card">
+
+<h2>{{ lesson.title }}</h2>
+
+<p>
+
+Are you sure you want to delete this lesson?
+
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="button-group">
+
+<button class="btn" type="submit">
+
+Yes, Delete
+
+</button>
+
+<a class="btn"
+href="{% url 'lesson_detail' lesson.id %}">
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

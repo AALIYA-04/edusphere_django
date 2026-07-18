@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Lesson
+{% endblock %}
+
+{% block content %}
+
+<h1>Edit Lesson</h1>
+
+<div class="card">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<div class="button-group">
+
+<button class="btn" type="submit">
+
+Update Lesson
+
+</button>
+
+<a class="btn"
+href="{% url 'lesson_detail' lesson.id %}">
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

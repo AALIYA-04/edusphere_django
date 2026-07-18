@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Assignment Details
+{% endblock %}
+
+{% block content %}
+
+<h1>Assignment Details</h1>
+
+<div class="card">
+
+    <h2>{{ assignment.title }}</h2>
+
+    <p>{{ assignment.description }}</p>
+
+    <p>
+        <strong>Course:</strong>
+        {{ assignment.course.title }}
+    </p>
+
+    <p>
+        <strong>Due Date:</strong>
+        {{ assignment.due_date }}
+    </p>
+
+    <div class="button-group">
+
+        <a class="btn"
+           href="{% url 'assignment_list' %}">
+            Back
+        </a>
+
+        {% if request.user == tutor %}
+
+        <a class="btn"
+           href="{% url 'edit_assignment' assignment.id %}">
+            Edit
+        </a>
+
+        <a class="btn"
+           href="{% url 'delete_assignment' assignment.id %}">
+            Delete
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

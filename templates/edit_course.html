@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Course
+{% endblock %}
+
+{% block content %}
+
+<h1>Edit Course</h1>
+
+<div class="card">
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="button-group">
+
+            <button type="submit" class="btn">
+                Update Course
+            </button>
+
+            <a href="{% url 'course_detail' course.id %}" class="btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Courses
+{% endblock %}
+
+{% block content %}
+
+<h1>My Enrolled Courses</h1>
+
+{% for enrollment in enrollments %}
+
+<div class="card">
+
+    <h2>{{ enrollment.course.title }}</h2>
+
+    <p>{{ enrollment.course.description }}</p>
+
+    <a class="btn"
+       href="{% url 'course_detail' enrollment.course.id %}">
+        Open Course
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+
+    <h2>No Courses Enrolled</h2>
+
+    <p>You haven't enrolled in any courses yet.</p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

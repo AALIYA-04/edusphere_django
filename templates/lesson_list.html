@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Lessons
+{% endblock %}
+
+{% block content %}
+
+<h1>Lessons</h1>
+
+{% for lesson in lessons %}
+
+<div class="card">
+
+    <h2>{{ lesson.title }}</h2>
+
+    <p>{{ lesson.description }}</p>
+
+    <p>
+        <strong>Course:</strong>
+        {{ lesson.course.title }}
+    </p>
+
+    <a class="btn"
+       href="{% url 'lesson_detail' lesson.id %}">
+        View
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+
+    <h2>No Lessons Available</h2>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        {% block title %}
+        EduSphere
+        {% endblock %}
+    </title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar{
+            background:#34495e;
+            color:white;
+            padding:18px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:bold;
+        }
+
+        .menu a{
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .menu a:hover{
+            color:#f1c40f;
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container{
+            width:80%;
+            max-width:900px;
+            margin:40px auto;
+        }
+
+        h1{
+            margin-bottom:25px;
+            color:#2c3e50;
+        }
+
+        /* ================= CARD ================= */
+
+        .card{
+
+            background:white;
+            padding:25px;
+            margin-bottom:25px;
+
+            border-radius:12px;
+
+            box-shadow:0 2px 10px rgba(0,0,0,.15);
+
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+
+        }
+
+        .card h2{
+
+            color:#2c3e50;
+
+        }
+
+        .card p{
+
+            color:#666;
+            line-height:24px;
+
+        }
+
+        /* ================= BUTTON ================= */
+
+        .btn{
+
+            display:inline-block;
+
+            width:120px;
+
+            text-align:center;
+
+            background:#34495e;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:12px;
+
+            border-radius:8px;
+
+            transition:.3s;
+
+            font-weight:bold;
+
+        }
+
+        .btn:hover{
+
+            background:#2c3e50;
+
+            transform:translateY(-2px);
+
+        }
+        /* ================= FORM STYLING ================= */
+
+form{
+    width:100%;
+}
+
+form p{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+    margin-top:5px;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    outline:none;
+    border-color:#34495e;
+    box-shadow:0 0 5px rgba(52,73,94,.3);
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+
+
+        /* ================= FOOTER ================= */
+
+        footer{
+
+            background:#34495e;
+
+            color:white;
+
+            text-align:center;
+
+            padding:18px;
+
+            margin-top:60px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+
+        EduSphere
+
+    </div>
+
+    <div class="menu">
+
+        <a href="/">Home</a>
+
+        <a href="{% url 'course_list' %}">Courses</a>
+
+        <a href="{% url 'profile' %}">
+            Profile
+        </a>
+
+         <a href="{% url 'logout' %}">
+        Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+<footer>
+
+© 2026 EduSphere • Empowering Learning Beyond Boundaries
+
+</footer>
+
+</body>
+</html>

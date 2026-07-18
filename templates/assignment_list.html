@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Assignments
+{% endblock %}
+
+{% block content %}
+
+<h1>Assignments</h1>
+
+{% for assignment in assignments %}
+
+<div class="card">
+
+    <h2>{{ assignment.title }}</h2>
+
+    <p>{{ assignment.description }}</p>
+
+    <p>
+        <strong>Course:</strong>
+        {{ assignment.course.title }}
+    </p>
+
+    <p>
+        <strong>Due Date:</strong>
+        {{ assignment.due_date }}
+    </p>
+
+    <a class="btn"
+       href="{% url 'assignment_detail' assignment.id %}">
+        View
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+
+    <h2>No Assignments Available</h2>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

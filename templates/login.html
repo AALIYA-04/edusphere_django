@@ -1,0 +1,118 @@
+
+
+<!--<!DOCTYPE html>-->
+<!--<html>-->
+<!--<head>-->
+<!--    <title>Login - EDUSPHERE</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--    <h2>Login</h2>-->
+
+<!--    <form method="POST">-->
+<!--        {% csrf_token %}-->
+
+<!--        {{ form.as_p }}-->
+
+<!--        <button type="submit">Login</button>-->
+
+<!--    </form>-->
+
+<!--    <p>-->
+<!--        Don't have an account?-->
+<!--        <a href="/accounts/register/">Register here</a>-->
+<!--    </p>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - EDUSPHERE</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background-color:#f4f6f9;
+            margin:0;
+            padding:0;
+        }
+
+        .header{
+            background:#34495e;
+            color:white;
+            text-align:center;
+            padding:30px;
+        }
+
+        .container{
+            width:35%;
+            margin:auto;
+            margin-top:50px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 2px 8px lightgray;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#34495e;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        a{
+            text-decoration:none;
+            color:#34495e;
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>EDUSPHERE</h1>
+    <p>Login to your account</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p align="center">
+        Don't have an account?
+        <a href="/accounts/register/">
+            Register here
+        </a>
+    </p>
+
+</div>
+
+</div>
+
+</body>
+</html>

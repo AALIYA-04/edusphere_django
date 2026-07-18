@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Lesson Details
+{% endblock %}
+
+{% block content %}
+
+<h1>Lesson Details</h1>
+
+<div class="card">
+
+    <h2>{{ lesson.title }}</h2>
+
+    <p>{{ lesson.description }}</p>
+
+    <p>
+        <strong>Course:</strong>
+        {{ lesson.course.title }}
+    </p>
+
+    {% if lesson.video %}
+    <p>
+        <strong>Video:</strong>
+        <a href="{{ lesson.video }}" target="_blank">
+            Watch Video
+        </a>
+    </p>
+    {% endif %}
+
+    {% if lesson.notes %}
+    <p>
+        <strong>Notes:</strong>
+        <a href="{{ lesson.notes.url }}">
+            Download Notes
+        </a>
+    </p>
+    {% endif %}
+
+    <div class="button-group">
+
+        <a class="btn"
+           href="{% url 'lesson_list' %}">
+            Back
+        </a>
+
+        <a class="btn"
+           href="{% url 'edit_lesson' lesson.id %}">
+            Edit
+        </a>
+
+        <a class="btn"
+           href="{% url 'delete_lesson' lesson.id %}">
+            Delete
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

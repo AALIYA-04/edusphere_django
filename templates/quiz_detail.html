@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Quiz Details
+{% endblock %}
+
+{% block content %}
+
+<h1>Quiz Details</h1>
+
+<div class="card">
+
+    <p><strong>Course:</strong> {{ quiz.course.title }}</p>
+
+    <h3>{{ quiz.question }}</h3>
+
+    <p>A. {{ quiz.option1 }}</p>
+
+    <p>B. {{ quiz.option2 }}</p>
+
+    <p>C. {{ quiz.option3 }}</p>
+
+    <p>D. {{ quiz.option4 }}</p>
+
+    <div class="button-group">
+
+        <a class="btn"
+           href="{% url 'quiz_list' %}">
+            Back
+        </a>
+
+        {% if request.user == quiz.course.tutor %}
+
+        <a class="btn"
+           href="{% url 'edit_quiz' quiz.id %}">
+            Edit
+        </a>
+
+        <a class="btn"
+           href="{% url 'delete_quiz' quiz.id %}">
+            Delete
+        </a>
+
+        {% endif %}
+
+        {% if request.user.role == 'student' %}
+
+        <a class="btn"
+           href="{% url 'take_quiz' quiz.id %}">
+            Take Quiz
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
